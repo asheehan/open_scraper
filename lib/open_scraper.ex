@@ -6,8 +6,8 @@ defmodule OpenScraper do
 
   @year 2018
   @divisions [
-    %{id: 0, name: "men"},
-    %{id: 1, name: "women"},
+    # %{id: 0, name: "men"},
+    # %{id: 1, name: "women"},
     %{id: 7, name: "men55"},
     %{id: 8, name: "women55"},
     %{id: 9, name: "men60"},
