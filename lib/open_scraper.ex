@@ -4,10 +4,10 @@ defmodule OpenScraper do
   # @url "https://games.crossfit.com/leaderboard/open/2019?country_champions=0&division=1&sort=0&scaled=0&page=1"
   @year 2018
   @men_url "https://games.crossfit.com/competitions/api/v1/competitions/open/#{@year}/leaderboards?country_champions=0&division=1&sort=0&scaled=0&page="
-  @men_end 3912
+  # @men_end 3912
   # @men_end 3
   @women_url "https://games.crossfit.com/competitions/api/v1/competitions/open/#{@year}/leaderboards?country_champions=0&division=2&sort=0&scaled=0&page="
-  @women_end 2928
+  # @women_end 2928
   def run do
     build_data(:men)
     build_data(:women)
@@ -16,7 +16,7 @@ defmodule OpenScraper do
   defp build_data(:women) do
     file = File.open!("women-#{@year}.csv", [:write, :utf8])
 
-    for page <- 1..total_pages(@women_end) do
+    for page <- 1..total_pages(@women_url) do
       HTTPoison.get!("#{@women_url}#{page}", timeout: 10_000)
       |> parse_page(file)
     end
@@ -25,7 +25,7 @@ defmodule OpenScraper do
   defp build_data(:men) do
     file = File.open!("men-#{@year}.csv", [:write, :utf8])
 
-    for page <- 1..total_pages(@men_end) do
+    for page <- 1..total_pages(@men_url) do
       HTTPoison.get!("#{@men_url}#{page}", timeout: 10_000)
       |> parse_page(file)
     end
@@ -35,6 +35,7 @@ defmodule OpenScraper do
     %HTTPoison.Response{status_code: 200, body: body} = HTTPoison.get!("#{url}1", timeout: 10_000)
 
     Jason.decode!(body)["pagination"]["totalPages"]
+    |> IO.inspect()
   end
 
   defp parse_page(%HTTPoison.Response{status_code: 200, body: body}, file)
