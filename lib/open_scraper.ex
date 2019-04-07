@@ -1,41 +1,50 @@
 defmodule OpenScraper do
-  @moduledoc false
+  @moduledoc """
+  Scrap CF Games Open data from
+  https://games.crossfit.com/leaderboard/open/2019?country_champions=0&division=1&sort=0&scaled=0&page=1
+  """
 
-  # @url "https://games.crossfit.com/leaderboard/open/2019?country_champions=0&division=1&sort=0&scaled=0&page=1"
   @year 2018
-  @men_url "https://games.crossfit.com/competitions/api/v1/competitions/open/#{@year}/leaderboards?country_champions=0&division=1&sort=0&scaled=0&page="
-  # @men_end 3912
-  # @men_end 3
-  @women_url "https://games.crossfit.com/competitions/api/v1/competitions/open/#{@year}/leaderboards?country_champions=0&division=2&sort=0&scaled=0&page="
-  # @women_end 2928
+  @divisions [
+    %{id: 0, name: "men"},
+    %{id: 1, name: "women"},
+    %{id: 7, name: "men55"},
+    %{id: 8, name: "women55"},
+    %{id: 9, name: "men60"},
+    %{id: 10, name: "women60"},
+    %{id: 16, name: "boys16"},
+    %{id: 17, name: "girls16"},
+    %{id: 14, name: "boys14"},
+    %{id: 15, name: "girls14"}
+  ]
   def run do
-    build_data(:men)
-    build_data(:women)
+    Enum.each(@divisions, fn division ->
+      build_data(division)
+    end)
   end
 
-  defp build_data(:women) do
-    file = File.open!("women-#{@year}.csv", [:write, :utf8])
+  defp build_data(division) when is_map(division) do
+    file = File.open!("#{division.name}-#{@year}.csv", [:write, :utf8])
 
-    for page <- 1..total_pages(@women_url) do
-      HTTPoison.get!("#{@women_url}#{page}", timeout: 10_000)
+    total_pages = division.id |> url(@year, 1) |> total_pages()
+    IO.puts("Building #{division.name}... #{total_pages} pages found.")
+
+    for page <- 1..total_pages do
+      HTTPoison.get!(url(division.id, @year, page), timeout: 10_000)
       |> parse_page(file)
     end
   end
 
-  defp build_data(:men) do
-    file = File.open!("men-#{@year}.csv", [:write, :utf8])
-
-    for page <- 1..total_pages(@men_url) do
-      HTTPoison.get!("#{@men_url}#{page}", timeout: 10_000)
-      |> parse_page(file)
-    end
+  defp url(division_id, year, page) do
+    "https://games.crossfit.com/competitions/api/v1/competitions/open/#{year}/leaderboards?country_champions=0&division=#{
+      division_id
+    }&sort=0&scaled=0&page=#{page}"
   end
 
   defp total_pages(url) do
-    %HTTPoison.Response{status_code: 200, body: body} = HTTPoison.get!("#{url}1", timeout: 10_000)
+    %HTTPoison.Response{status_code: 200, body: body} = HTTPoison.get!(url, timeout: 10_000)
 
     Jason.decode!(body)["pagination"]["totalPages"]
-    |> IO.inspect()
   end
 
   defp parse_page(%HTTPoison.Response{status_code: 200, body: body}, file)
