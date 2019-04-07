@@ -7,7 +7,8 @@ defmodule OpenScraper.MixProject do
       version: "0.1.0",
       elixir: "~> 1.8",
       start_permanent: Mix.env() == :prod,
-      deps: deps()
+      deps: deps(),
+      aliases: aliases()
     ]
   end
 
@@ -24,6 +25,12 @@ defmodule OpenScraper.MixProject do
       {:httpoison, "~> 1.5"},
       {:jason, "~> 1.1"},
       {:csv, "~> 2.3"}
+    ]
+  end
+
+  defp aliases do
+    [
+      scrape: ["run -e 'OpenScraper.run'"]
     ]
   end
 end
