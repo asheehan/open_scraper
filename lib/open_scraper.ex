@@ -14,7 +14,7 @@ defmodule OpenScraper do
   end
 
   defp build_data(:women) do
-    file = File.open!("women.csv", [:write, :utf8])
+    file = File.open!("women-#{@year}.csv", [:write, :utf8])
 
     for page <- 1..total_pages(@women_end) do
       HTTPoison.get!("#{@women_url}#{page}", timeout: 10_000)
@@ -23,7 +23,7 @@ defmodule OpenScraper do
   end
 
   defp build_data(:men) do
-    file = File.open!("men.csv", [:write, :utf8])
+    file = File.open!("men-#{year}.csv", [:write, :utf8])
 
     for page <- 1..total_pages(@men_end) do
       HTTPoison.get!("#{@men_url}#{page}", timeout: 10_000)
