@@ -2,26 +2,72 @@ defmodule OpenScraper do
   @moduledoc false
 
   # @url "https://games.crossfit.com/leaderboard/open/2019?country_champions=0&division=1&sort=0&scaled=0&page=1"
-  @men_url "https://games.crossfit.com/competitions/api/v1/competitions/open/2019/leaderboards?country_champions=0&division=1&sort=0&scaled=0&page=1"
-  # @women_url "https://games.crossfit.com/competitions/api/v1/competitions/open/2019/leaderboards?country_champions=0&division=2&sort=0&scaled=0&page=1"
+  @men_url "https://games.crossfit.com/competitions/api/v1/competitions/open/2019/leaderboards?country_champions=0&division=1&sort=0&scaled=0&page="
+  @men_end 3
+  # @men_end 3912
+  @women_url "https://games.crossfit.com/competitions/api/v1/competitions/open/2019/leaderboards?country_champions=0&division=2&sort=0&scaled=0&page="
+  @women_end 2928
   def run do
-    file = File.open!("test.csv", [:write, :utf8])
-
-    HTTPoison.get!(@men_url)
-    |> parse_page(file)
+    build_data(:men)
   end
 
-  defp parse_page(%HTTPoison.Response{status_code: 200, body: body}, file) do
-    # athletes =
-    Jason.decode!(body)["leaderboardRows"]
-    # [a1, a2 | _] = athletes
-    # IO.inspect(a1)
-    # IO.inspect(a2)
-    # nil
-    # |> List.first()
-    |> Enum.map(&parse_athlete/1)
-    |> CSV.encode()
-    |> Enum.each(&IO.write(file, &1))
+  @doc """
+  https://games.crossfit.com/competitions/api/v1/competitions/open/2019/leaderboards?country_champions=0&division=1&sort=0&scaled=0&page=
+
+  """
+
+  defp build_data(:women) do
+    file = File.open!("women.csv", [:write, :utf8])
+
+    for page <- 1..@men_end do
+      HTTPoison.get!(
+        "#{@women_url}#{page}",
+        [
+          {"Accept", "application/json"},
+          {"User-Agent", "Mozilla/5.0 (X11; Linux x86_64; rv:66.0) Gecko/20100101 Firefox/66.0"}
+        ],
+        timeout: 10_000
+      )
+      |> parse_page(file)
+    end
+  end
+
+  defp build_data(:men) do
+    file = File.open!("men.csv", [:write, :utf8])
+
+    for page <- 1..@men_end do
+      HTTPoison.get!(
+        "#{@men_url}#{page}",
+        [
+          {"Accept", "application/json"},
+          {"User-Agent", "Mozilla/5.0 (X11; Linux x86_64; rv:66.0) Gecko/20100101 Firefox/66.0"}
+        ],
+        timeout: 10_000
+      )
+      |> parse_page(file)
+    end
+  end
+
+  defp parse_page(%HTTPoison.Response{status_code: 200, body: body}, file)
+       when not is_nil(body) do
+    # IO.inspect(body)
+
+    case Jason.decode!(body)["leaderboardRows"] do
+      nil ->
+        nil
+
+      data ->
+        data
+        # [a1, a2 | _] = athletes
+        # IO.inspect(a1)
+        # IO.inspect(a2)
+
+        # nil
+        # |> List.first()
+        |> Enum.map(&parse_athlete/1)
+        |> CSV.encode()
+        |> Enum.each(&IO.write(file, &1))
+    end
   end
 
   defp parse_page(_error, _file) do
@@ -45,18 +91,17 @@ defmodule OpenScraper do
       data["entrant"]["competitorName"],
       data["entrant"]["countryOfOriginName"],
       data["entrant"]["countryOfOriginCode"],
-      data["entrant"]["affiliateName"],
+      data["entrant"]["affiliateId"],
       data["entrant"]["affiliateName"],
       data["overallRank"],
       data["overallScore"]
     ]
     |> List.flatten(workouts)
-    |> IO.inspect()
+
+    # |> IO.inspect()
   end
 
   defp parse_workout(data) do
-    # IO.inspect(data)
-
     [
       data["ordinal"],
       data["scaled"],
