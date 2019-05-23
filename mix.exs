@@ -30,7 +30,8 @@ defmodule OpenScraper.MixProject do
 
   defp aliases do
     [
-      scrape: ["run -e 'OpenScraper.run'"]
+      scrape: ["run -e 'OpenScraper.run'"],
+      scrape_2017: ["run -e 'OpenScraper.Older.run'"]
     ]
   end
 end
