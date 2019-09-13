@@ -21,24 +21,28 @@ defmodule OpenScraper.Legacy do
     []
   end
 
-  defp fetch_page_data(page) do
+  def fetch_page_data(page) do
     page
     |> Meeseeks.all(css("#lbtable tr:not(:first-child)"))
     |> Enum.map(fn row ->
-      [rank, athlete, event1, event2, event3, event4, event5] =
-        row |> Meeseeks.all(css("td")) |> Enum.map(&Meeseeks.text/1)
-
-      link = Meeseeks.attr(athlete, "href")
-      athlete_data = fetch_athelete_data(link)
+      # row |> Meeseeks.all(css("td")) |> Enum.map(&Meeseeks.text/1)
+      [rank, athlete, event1, event2, event3, event4, event5] = row |> Meeseeks.all(css("td"))
+      athlete_link = Meeseeks.one(athlete, css("a"))
 
       %{
-        rank: rank,
-        event1: event1,
-        event2: event2,
-        event3: event3,
-        event4: event4,
-        event5: event5,
-        link: link
+        rank: Meeseeks.text(rank),
+        event1: Meeseeks.text(event1),
+        # event1_tooltip: event1 |> Meeseeks.one(css(".tooltip")) |> Meeseeks.text(),
+        event2: Meeseeks.text(event2),
+        # event2_tooltip: event2 |> Meeseeks.one(css(".tooltip")) |> Meeseeks.text(),
+        event3: Meeseeks.text(event3),
+        # event3_tooltip: event3 |> Meeseeks.one(css(".tooltip")) |> Meeseeks.text(),
+        event4: Meeseeks.text(event4),
+        # event4_tooltip: event4 |> Meeseeks.one(css(".tooltip")) |> Meeseeks.text(),
+        event5: Meeseeks.text(event5),
+        # event5_tooltip: event5 |> Meeseeks.one(css(".tooltip")) |> Meeseeks.text(),
+        name: athlete_link |> Meeseeks.text(),
+        link: athlete_link |> Meeseeks.attr("href")
       }
     end)
   end
@@ -60,7 +64,11 @@ defmodule OpenScraper.Legacy do
   end
 
   defp url(division_id, year, page) do
-    "https://games.crossfit.com/scores/leaderboard.php?stage=5&sort=0&page=#{page}&division=#{division_id}&region=0&regional=5&numberperpage=100&userid=0&competition=0&frontpage=0&expanded=1&year=#{year}&full=1&showtoggles=0&hidedropdowns=1&showathleteac=1&athletename=&scaled=0"
+    "https://games.crossfit.com/scores/leaderboard.php?stage=5&sort=0&page=#{page}&division=#{
+      division_id
+    }&region=0&regional=5&numberperpage=100&userid=0&competition=0&frontpage=0&expanded=1&year=#{
+      year
+    }&full=1&showtoggles=0&hidedropdowns=1&showathleteac=1&athletename=&scaled=0"
   end
 
   defp parse_page(%HTTPoison.Response{status_code: 200, body: body}, file)
