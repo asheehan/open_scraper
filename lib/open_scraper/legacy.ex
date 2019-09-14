@@ -10,12 +10,13 @@ defmodule OpenScraper.Legacy do
     %{id: 1, name: "men"},
     %{id: 2, name: "women"}
   ]
+
   def run do
     Enum.each(@divisions, &build_data(&1))
   end
 
   def find_total_pages(url) do
-    HTTPoison.get!(url).body
+    HTTPoison.get!(url, timeout: 15_000).body
     |> Meeseeks.one(css("#leaderboard-pager"))
     |> Meeseeks.one(css("a.button:first-child"))
     |> Meeseeks.text()
@@ -29,14 +30,7 @@ defmodule OpenScraper.Legacy do
       [rank, athlete, event1, event2, event3, event4, event5] = row |> Meeseeks.all(css("td"))
       athlete_link = Meeseeks.one(athlete, css("a"))
       link = athlete_link |> Meeseeks.attr("href")
-      athlete_page = HTTPoison.get!(link, [timeout: 10_000], follow_redirect: true).body
-
-      athlete_data =
-        Meeseeks.all(athlete_page, css("ul.infobar li .text"))
-        |> Enum.into(%{}, fn d ->
-          x = Meeseeks.text(d)
-          {x, x}
-        end)
+      athlete_page = HTTPoison.get!(link, [timeout: 15_000], follow_redirect: true).body
 
       %{
         rank: Meeseeks.text(rank),
@@ -49,8 +43,27 @@ defmodule OpenScraper.Legacy do
         name: athlete_link |> Meeseeks.text(),
         link: link
       }
-      |> Map.merge(athlete_data)
+      |> Map.merge(athlete_data(athlete_page))
     end)
+  end
+
+  defp athlete_data(page) do
+    Meeseeks.all(page, css("ul.infobar li .text"))
+    |> normalize_athlete_data()
+  end
+
+  defp normalize_athlete_data([]), do: []
+
+  defp normalize_athlete_data([a, b, c, d, e, f, g]) do
+    %{
+      z0: Meeseeks.text(a),
+      z1: Meeseeks.text(b),
+      z2: Meeseeks.text(c),
+      z3: Meeseeks.text(d),
+      z4: Meeseeks.text(e),
+      z5: Meeseeks.text(f),
+      z6: Meeseeks.text(g)
+    }
   end
 
   defp build_data(division) when is_map(division) do
@@ -58,10 +71,10 @@ defmodule OpenScraper.Legacy do
     total_pages = division.id |> url(@year, 1) |> find_total_pages()
 
     for current_page <- 1..total_pages do
-      # for current_page <- 1..4 do
+      # for current_page <- 1..2 do
       url = url(division.id, @year, current_page)
 
-      HTTPoison.get!(url, timeout: 10_000).body
+      HTTPoison.get!(url, timeout: 15_000).body
       |> fetch_page_data()
     end
     |> List.flatten()
