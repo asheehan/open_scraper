@@ -6,3 +6,7 @@ start_page =
 data =
   HTTPoison.get!(start_page).body
   |> OpenScraper.Legacy.fetch_page_data()
+
+last_page =
+  start_page
+  |> OpenScraper.Legacy.find_total_pages()
