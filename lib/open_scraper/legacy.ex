@@ -52,7 +52,7 @@ defmodule OpenScraper.Legacy do
     |> normalize_athlete_data()
   end
 
-  defp normalize_athlete_data([]), do: []
+  defp normalize_athlete_data([]), do: %{}
 
   defp normalize_athlete_data([a, b, c, d, e, f, g]) do
     %{
