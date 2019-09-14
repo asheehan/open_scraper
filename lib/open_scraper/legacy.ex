@@ -6,6 +6,7 @@ defmodule OpenScraper.Legacy do
   @start_page "https://games.crossfit.com/scores/leaderboard.php?stage=5&sort=0&division=1&region=6&regional=5&numberperpage=100&userid=0&competition=0&frontpage=0&expanded=1&year=16&full=1&showtoggles=0&hidedropdowns=1&showathleteac=1&athletename=&scaled=0"
   # @years 12..16
   @year 16
+  @default_timeout 60_000
   @divisions [
     %{id: 1, name: "men"},
     %{id: 2, name: "women"}
@@ -16,7 +17,7 @@ defmodule OpenScraper.Legacy do
   end
 
   def find_total_pages(url) do
-    HTTPoison.get!(url, timeout: 15_000).body
+    HTTPoison.get!(url, timeout: @default_timeout).body
     |> Meeseeks.one(css("#leaderboard-pager"))
     |> Meeseeks.one(css("a.button:first-child"))
     |> Meeseeks.text()
@@ -30,7 +31,7 @@ defmodule OpenScraper.Legacy do
       [rank, athlete, event1, event2, event3, event4, event5] = row |> Meeseeks.all(css("td"))
       athlete_link = Meeseeks.one(athlete, css("a"))
       link = athlete_link |> Meeseeks.attr("href")
-      athlete_page = HTTPoison.get!(link, [timeout: 15_000], follow_redirect: true).body
+      athlete_page = HTTPoison.get!(link, [timeout: @default_timeout], follow_redirect: true).body
 
       %{
         rank: Meeseeks.text(rank),
@@ -74,7 +75,7 @@ defmodule OpenScraper.Legacy do
       # for current_page <- 1..2 do
       url = url(division.id, @year, current_page)
 
-      HTTPoison.get!(url, timeout: 15_000).body
+      HTTPoison.get!(url, timeout: @default_timeout).body
       |> fetch_page_data()
     end
     |> List.flatten()
