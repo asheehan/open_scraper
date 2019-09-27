@@ -55,7 +55,7 @@ defmodule OpenScraper.Legacy do
         |> athlete_data()
 
       {:error, reason} -> 
-        IO.inspect("#{link} - #{reason}")
+        IO.inspect("#{link} - #{inspect reason}")
         %{}
     end  
   end
