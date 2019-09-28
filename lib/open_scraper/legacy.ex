@@ -3,7 +3,6 @@ defmodule OpenScraper.Legacy do
 
   import Meeseeks.CSS
 
-  @start_page "https://games.crossfit.com/scores/leaderboard.php?stage=5&sort=0&division=1&region=0&regional=5&numberperpage=100&userid=0&competition=0&frontpage=0&expanded=1&year=16&full=1&showtoggles=0&hidedropdowns=1&showathleteac=1&athletename=&scaled=0"
   # @years 12..16
   @year 16
   @default_timeout 60_000
@@ -83,8 +82,8 @@ defmodule OpenScraper.Legacy do
     file = File.open!("#{division.name}-#{@year}.csv", [:write, :utf8])
     total_pages = division.id |> url(@year, 1) |> find_total_pages()
 
-    # for current_page <- 1..total_pages do
-    for current_page <- 1..2 do
+    for current_page <- 1..total_pages do
+      # for current_page <- 1..2 do
       url = url(division.id, @year, current_page)
 
       HTTPoison.get!(url, timeout: @default_timeout).body
@@ -99,6 +98,6 @@ defmodule OpenScraper.Legacy do
   defp url(division_id, year, page \\ 1) do
     "https://games.crossfit.com/scores/leaderboard.php?stage=0&sort=0&page=#{page}&division=#{
       division_id
-    }&region=6&numberperpage=100&competition=0&frontpage=0&expanded=1&year=#{year}&full=1&showtoggles=0&hidedropdowns=1&showathleteac=1&=&is_mobile=&scaled=0&fittest=1&fitSelect=0&regional=5&occupation=0"
+    }&region=0&numberperpage=100&competition=0&frontpage=0&expanded=1&year=#{year}&full=1&showtoggles=0&hidedropdowns=1&showathleteac=1&=&is_mobile=&scaled=0&fittest=1&fitSelect=0&regional=5&occupation=0"
   end
 end
