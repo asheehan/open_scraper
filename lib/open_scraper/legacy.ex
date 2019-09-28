@@ -31,7 +31,7 @@ defmodule OpenScraper.Legacy do
       [rank, athlete, event1, event2, event3, event4, event5] = row |> Meeseeks.all(css("td"))
       athlete_link = Meeseeks.one(athlete, css("a"))
       link = athlete_link |> Meeseeks.attr("href")
-      athlete_page = HTTPoison.get!(link, [timeout: @default_timeout], follow_redirect: true).body
+      athlete_data = fetch_athlete_data(link)
 
       %{
         rank: Meeseeks.text(rank),
@@ -44,8 +44,20 @@ defmodule OpenScraper.Legacy do
         name: athlete_link |> Meeseeks.text(),
         link: link
       }
-      |> Map.merge(athlete_data(athlete_page))
+      |> Map.merge(athlete_data)
     end)
+  end
+
+  defp fetch_athlete_data(link) do
+    case HTTPoison.get(link, [timeout: @default_timeout], follow_redirect: true) do
+      {:ok, response} -> 
+        response.body
+        |> athlete_data()
+
+      {:error, reason} -> 
+        IO.inspect("#{link} - #{inspect reason}")
+        %{}
+    end  
   end
 
   defp athlete_data(page) do
