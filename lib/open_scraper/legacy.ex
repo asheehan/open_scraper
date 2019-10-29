@@ -82,6 +82,11 @@ defmodule OpenScraper.Legacy do
     }
   end
 
+  defp normalize_athlete_data(error) do
+    IO.inspect("COULD NOT NORMALIZE ATHLETE DATA #{inspect(error)}")
+    %{}
+  end
+
   defp build_data(division) when is_map(division) do
     file = File.open!("#{division.name}-#{@year}.csv", [:write, :utf8])
 
