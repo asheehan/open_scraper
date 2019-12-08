@@ -4,11 +4,15 @@ defmodule OpenScraper.Legacy do
   import Meeseeks.CSS
 
   # @years 12..16
-  @year 14
+  @year 16
   @default_timeout 60_000
   @divisions [
-    %{id: 1, name: "men"},
-    %{id: 2, name: "women"}
+    # %{id: 1, name: "men"},
+    # %{id: 2, name: "women"},
+    %{id: 7, name: "men55"},
+    %{id: 8, name: "women55"},
+    %{id: 9, name: "men60"},
+    %{id: 10, name: "women60"}
   ]
 
   def run do
