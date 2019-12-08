@@ -4,10 +4,10 @@ defmodule OpenScraper do
   https://games.crossfit.com/leaderboard/open/2019?country_champions=0&division=1&sort=0&scaled=0&page=1
   """
 
-  @year 2018
+  @year 2020
   @divisions [
-    # %{id: 0, name: "men"},
-    # %{id: 1, name: "women"},
+    %{id: 0, name: "men"},
+    %{id: 1, name: "women"},
     %{id: 7, name: "men55"},
     %{id: 8, name: "women55"},
     %{id: 9, name: "men60"},
@@ -29,7 +29,8 @@ defmodule OpenScraper do
     total_pages = division.id |> url(@year, 1) |> total_pages()
     IO.puts("Building #{division.name}... #{total_pages} pages found.")
 
-    for page <- 1..total_pages do
+    # for page <- 1..total_pages do
+    for page <- 1..3 do
       HTTPoison.get!(url(division.id, @year, page), timeout: 10_000)
       |> parse_page(file)
     end
