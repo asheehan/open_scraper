@@ -11,4 +11,5 @@ start_page =
 # start_page
 # |> OpenScraper.Legacy.find_total_pages()
 
-OpenScraper.Legacy.run()
+# OpenScraper.Legacy.run()
+OpenScraper.run()
