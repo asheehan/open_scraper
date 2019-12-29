@@ -12,4 +12,6 @@ start_page =
 # |> OpenScraper.Legacy.find_total_pages()
 
 # OpenScraper.Legacy.run()
-OpenScraper.run()
+# OpenScraper.run()
+
+alias OpenScraper.Athlete

@@ -6,12 +6,9 @@ defmodule OpenScraper.Athlete do
   alias OpenScraper.Missing
 
   @default_timeout 60_000
-  @missing_datasets [
-    %{year: 2013, sex: "women", data: Missing.Athlete2013.women()}
-  ]
 
   def run do
-    Enum.each(@missing_datasets, &build_data(&1))
+    Enum.each(missing_data(), &build_data(&1))
   end
 
   def find_total_pages(url) do
@@ -86,10 +83,10 @@ defmodule OpenScraper.Athlete do
     %{}
   end
 
-  defp build_data(dataset) when is_map(dataset) do
-    file = File.open!("missing#{dataset.sex}-#{dataset.year}.csv", [:write, :utf8])
+  defp build_data({dataset_name, ids}) do
+    file = File.open!("missing-#{dataset_name}.csv", [:write, :utf8])
 
-    for athlete_id <- dataset.data do
+    for athlete_id <- ids do
       HTTPoison.get!(url(athlete_id), timeout: @default_timeout).body
       |> fetch_page_data()
     end
@@ -100,4 +97,17 @@ defmodule OpenScraper.Athlete do
   end
 
   defp url(athlete_id), do: "https://games.crossfit.com/athlete/#{athlete_id}"
+
+  def missing_data do
+    with {:ok, package} <- XlsxReader.open("priv/Missing-Ages.xlsx"),
+         {:ok, sheets} <- XlsxReader.sheets(package) do
+      Enum.map(sheets, fn {n, [_ | rows]} -> {parse_name(n), Enum.map(rows, &fetch_id/1)} end)
+    else
+      err -> IO.inspect("ERROR PARSING DATA #{inspect(err)}")
+    end
+  end
+
+  defp fetch_id([id | _]), do: trunc(id)
+
+  defp parse_name(name), do: name |> Macro.underscore() |> String.replace(" ", "")
 end
