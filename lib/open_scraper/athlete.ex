@@ -11,18 +11,6 @@ defmodule OpenScraper.Athlete do
     Enum.each(missing_data(), &build_data(&1))
   end
 
-  defp fetch_athlete_data(response, id) do
-    case response do
-      {:ok, response} ->
-        response.body
-        |> athlete_data(id)
-
-      {:error, reason} ->
-        IO.inspect(inspect(reason))
-        %{}
-    end
-  end
-
   defp athlete_data(page, id) do
     Meeseeks.all(page, css("ul.infobar li .text"))
     |> normalize_athlete_data(id)
@@ -43,8 +31,8 @@ defmodule OpenScraper.Athlete do
     }
   end
 
-  defp normalize_athlete_data(error) do
-    IO.inspect("COULD NOT NORMALIZE ATHLETE DATA #{inspect(error)}")
+  defp normalize_athlete_data(error, id) do
+    IO.inspect("COULD NOT NORMALIZE ATHLETE DATA ID: #{id} - #{inspect(error)}")
     %{}
   end
 
@@ -52,10 +40,11 @@ defmodule OpenScraper.Athlete do
     file = File.open!("missing-#{dataset_name}.csv", [:write, :utf8])
 
     for athlete_id <- ids do
-      # IO.inspect(url(athlete_id))
       HTTPoison.get!(url(athlete_id), timeout: @default_timeout).body
       |> athlete_data(athlete_id)
     end
+    |> Enum.reject(&(&1 == %{}))
+    |> Enum.map(&Map.values/1)
     |> CSV.encode()
     |> Enum.each(&IO.write(file, &1))
   end
@@ -63,9 +52,12 @@ defmodule OpenScraper.Athlete do
   defp url(athlete_id), do: "https://games.crossfit.com/athlete/#{athlete_id}"
 
   def missing_data do
-    with {:ok, package} <- XlsxReader.open("priv/Missing-Ages.xlsx"),
+    # with {:ok, package} <- XlsxReader.open("priv/Missing-Ages.xlsx"),
+    with {:ok, package} <- XlsxReader.open("priv/test_missing.xlsx"),
          {:ok, sheets} <- XlsxReader.sheets(package) do
-      Enum.map(sheets, fn {n, [_ | rows]} -> {parse_name(n), Enum.map(rows, &fetch_id/1)} end)
+      Enum.map(sheets, fn {n, [_ | rows]} ->
+        {parse_name(n), rows |> Enum.reject(&(&1 == [])) |> Enum.map(&fetch_id/1)}
+      end)
     else
       err -> IO.inspect("ERROR PARSING DATA #{inspect(err)}")
     end
