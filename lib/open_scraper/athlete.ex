@@ -11,27 +11,28 @@ defmodule OpenScraper.Athlete do
     Enum.each(missing_data(), &build_data(&1))
   end
 
-  defp fetch_athlete_data(link) do
-    case HTTPoison.get(link, [timeout: @default_timeout], follow_redirect: true) do
+  defp fetch_athlete_data(response, id) do
+    case response do
       {:ok, response} ->
         response.body
-        |> athlete_data()
+        |> athlete_data(id)
 
       {:error, reason} ->
-        IO.inspect("#{link} - #{inspect(reason)}")
+        IO.inspect(inspect(reason))
         %{}
     end
   end
 
-  defp athlete_data(page) do
+  defp athlete_data(page, id) do
     Meeseeks.all(page, css("ul.infobar li .text"))
-    |> normalize_athlete_data()
+    |> normalize_athlete_data(id)
   end
 
-  defp normalize_athlete_data([]), do: %{}
+  defp normalize_athlete_data([], _id), do: %{}
 
-  defp normalize_athlete_data([a, b, c, d, e, f, g]) do
+  defp normalize_athlete_data([a, b, c, d, e, f, g], id) do
     %{
+      a: id,
       z0: Meeseeks.text(a),
       z1: Meeseeks.text(b),
       z2: Meeseeks.text(c),
@@ -51,11 +52,10 @@ defmodule OpenScraper.Athlete do
     file = File.open!("missing-#{dataset_name}.csv", [:write, :utf8])
 
     for athlete_id <- ids do
+      # IO.inspect(url(athlete_id))
       HTTPoison.get!(url(athlete_id), timeout: @default_timeout).body
-      |> fetch_athlete_data()
+      |> athlete_data(athlete_id)
     end
-    |> List.flatten()
-    |> Enum.map(&Map.values/1)
     |> CSV.encode()
     |> Enum.each(&IO.write(file, &1))
   end
