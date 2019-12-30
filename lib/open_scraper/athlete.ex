@@ -11,42 +11,6 @@ defmodule OpenScraper.Athlete do
     Enum.each(missing_data(), &build_data(&1))
   end
 
-  def find_total_pages(url) do
-    HTTPoison.get!(url, timeout: @default_timeout).body
-    |> Meeseeks.one(css("#leaderboard-pager"))
-    |> Meeseeks.one(css("a.button:first-child"))
-    |> Meeseeks.text()
-    |> String.to_integer()
-  end
-
-  def fetch_page_data(page) do
-    page
-    |> Meeseeks.all(css("#lbtable tr:not(:first-child)"))
-    |> Enum.map(fn row ->
-      [rank, athlete, event1, event2, event3, event4, event5] = row |> Meeseeks.all(css("td"))
-      # [rank, athlete, event1, event2, event3, event4, event5, event6] =
-      row |> Meeseeks.all(css("td"))
-
-      athlete_link = Meeseeks.one(athlete, css("a"))
-      link = athlete_link |> Meeseeks.attr("href")
-      athlete_data = fetch_athlete_data(link)
-
-      %{
-        rank: Meeseeks.text(rank),
-        event1: Meeseeks.text(event1),
-        # event1_tooltip: event1 |> Meeseeks.one(css(".tooltip")) |> Meeseeks.text(),
-        event2: Meeseeks.text(event2),
-        event3: Meeseeks.text(event3),
-        event4: Meeseeks.text(event4),
-        event5: Meeseeks.text(event5),
-        # event6: Meeseeks.text(event6),
-        name: athlete_link |> Meeseeks.text(),
-        link: link
-      }
-      |> Map.merge(athlete_data)
-    end)
-  end
-
   defp fetch_athlete_data(link) do
     case HTTPoison.get(link, [timeout: @default_timeout], follow_redirect: true) do
       {:ok, response} ->
@@ -88,7 +52,7 @@ defmodule OpenScraper.Athlete do
 
     for athlete_id <- ids do
       HTTPoison.get!(url(athlete_id), timeout: @default_timeout).body
-      |> fetch_page_data()
+      |> fetch_athlete_data()
     end
     |> List.flatten()
     |> Enum.map(&Map.values/1)
