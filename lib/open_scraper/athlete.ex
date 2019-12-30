@@ -52,8 +52,8 @@ defmodule OpenScraper.Athlete do
   defp url(athlete_id), do: "https://games.crossfit.com/athlete/#{athlete_id}"
 
   def missing_data do
-    # with {:ok, package} <- XlsxReader.open("priv/Missing-Ages.xlsx"),
-    with {:ok, package} <- XlsxReader.open("priv/test_missing.xlsx"),
+    with {:ok, package} <- XlsxReader.open("priv/Missing-Ages.xlsx"),
+         # with {:ok, package} <- XlsxReader.open("priv/test_missing.xlsx"),
          {:ok, sheets} <- XlsxReader.sheets(package) do
       Enum.map(sheets, fn {n, [_ | rows]} ->
         {parse_name(n), rows |> Enum.reject(&(&1 == [])) |> Enum.map(&fetch_id/1)}

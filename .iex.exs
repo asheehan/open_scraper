@@ -15,3 +15,5 @@ start_page =
 # OpenScraper.run()
 
 alias OpenScraper.Athlete
+
+Athlete.run()
