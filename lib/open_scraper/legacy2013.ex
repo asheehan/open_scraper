@@ -87,25 +87,25 @@ defmodule OpenScraper.Legacy2013 do
   end
 
   defp build_data(division) when is_map(division) do
-    file = File.open!("#{division.name}-#{@year}.csv", [:write, :utf8])
+    for stage <- 0..5 do
+      file = File.open!("#{division.name}-#{@year}-#{stage}.csv", [:write, :utf8])
 
-    total_pages = division.id |> url(@year, 1) |> find_total_pages()
+      total_pages = division.id |> url(@year, 1) |> find_total_pages()
 
-    for current_page <- 1..total_pages do
-      # for current_page <- 1..2 do
-      url = url(division.id, @year, current_page)
-
-      HTTPoison.get!(url, timeout: @default_timeout).body
-      |> fetch_page_data()
+      for current_page <- 1..total_pages do
+        url(stage, division.id, @year, current_page)
+        |> HTTPoison.get!(timeout: @default_timeout).body
+        |> fetch_page_data()
+      end
+      |> List.flatten()
+      |> Enum.map(&Map.values/1)
+      |> CSV.encode()
+      |> Enum.each(&IO.write(file, &1))
     end
-    |> List.flatten()
-    |> Enum.map(&Map.values/1)
-    |> CSV.encode()
-    |> Enum.each(&IO.write(file, &1))
   end
 
-  defp url(division_id, year, page \\ 1) do
-    "https://games.crossfit.com/scores/leaderboard.php?stage=5&sort=0&page=#{page}&division=#{
+  defp url(stage, division_id, year, page \\ 1) do
+    "https://games.crossfit.com/scores/leaderboard.php?stage=#{stage}&sort=0&page=#{page}&division=#{
       division_id
     }&region=0&numberperpage=60&competition=0&frontpage=0&expanded=1&year=#{year}&full=1&showtoggles=0&hidedropdowns=1&showathleteac=1&=&is_mobile=&scaled=0&fittest=0&fitSelect=&regional=5&occupation=0"
   end
