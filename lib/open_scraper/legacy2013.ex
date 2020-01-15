@@ -90,11 +90,12 @@ defmodule OpenScraper.Legacy2013 do
     for stage <- 0..5 do
       file = File.open!("#{division.name}-#{@year}-#{stage}.csv", [:write, :utf8])
 
-      total_pages = division.id |> url(@year, 1) |> find_total_pages()
+      total_pages = url(stage, division.id, @year, 1) |> find_total_pages()
 
       for current_page <- 1..total_pages do
-        url(stage, division.id, @year, current_page)
-        |> HTTPoison.get!(timeout: @default_timeout).body
+        url = url(stage, division.id, @year, current_page)
+
+        HTTPoison.get!(url, timeout: @default_timeout).body
         |> fetch_page_data()
       end
       |> List.flatten()
