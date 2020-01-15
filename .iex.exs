@@ -13,7 +13,8 @@ start_page =
 
 # OpenScraper.Legacy.run()
 # OpenScraper.run()
-
+alias OpenScraper.Legacy2013
 alias OpenScraper.Athlete
 
-Athlete.run()
+# Athlete.run()
+Legacy2013.run()
