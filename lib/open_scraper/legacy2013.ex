@@ -3,7 +3,7 @@ defmodule OpenScraper.Legacy2013 do
 
   import Meeseeks.CSS
 
-  @year 13
+  @year 14
   @default_timeout 60_000
   @divisions [
     %{id: 1, name: "men"},
@@ -27,6 +27,7 @@ defmodule OpenScraper.Legacy2013 do
     |> Meeseeks.all(css("#lbtable tr:not(:first-child)"))
     |> Enum.map(fn row ->
       [rank, athlete, event1, event2, event3, event4, event5] = row |> Meeseeks.all(css("td"))
+
       # [rank, athlete, event1, event2, event3, event4, event5, event6] =
       row |> Meeseeks.all(css("td"))
 

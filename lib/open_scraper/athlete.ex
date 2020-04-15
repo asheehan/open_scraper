@@ -65,5 +65,6 @@ defmodule OpenScraper.Athlete do
 
   defp fetch_id([id | _]), do: trunc(id)
 
-  defp parse_name(name), do: name |> Macro.underscore() |> String.replace(" ", "")
+  defp parse_name(name),
+    do: name |> Macro.underscore() |> String.replace(" ", "")
 end
