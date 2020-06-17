@@ -6,8 +6,12 @@ defmodule OpenScraper.Legacy2013 do
   @year 14
   @default_timeout 60_000
   @divisions [
-    %{id: 1, name: "men"},
-    %{id: 2, name: "women"}
+    # %{id: 1, name: "men"},
+    # %{id: 2, name: "women"},
+    %{id: 7, name: "men55"},
+    %{id: 8, name: "women55"},
+    %{id: 9, name: "men60"},
+    %{id: 10, name: "women60"}
   ]
 
   def run do
@@ -27,7 +31,6 @@ defmodule OpenScraper.Legacy2013 do
     |> Meeseeks.all(css("#lbtable tr:not(:first-child)"))
     |> Enum.map(fn row ->
       [rank, athlete, event1, event2, event3, event4, event5] = row |> Meeseeks.all(css("td"))
-
       # [rank, athlete, event1, event2, event3, event4, event5, event6] =
       row |> Meeseeks.all(css("td"))
 
@@ -96,8 +99,11 @@ defmodule OpenScraper.Legacy2013 do
       for current_page <- 1..total_pages do
         url = url(stage, division.id, @year, current_page)
 
-        HTTPoison.get!(url, timeout: @default_timeout).body
-        |> fetch_page_data()
+        with {:ok, %HTTPoison.Response{status_code: 200, body: body}} <- HTTPoison.get(url, timeout: @default_timeout) do
+          fetch_page_data(body)
+        else
+          response -> IO.inspect("error on page #{current_page}\n\n#{inspect response}")
+          %{}
       end
       |> List.flatten()
       |> Enum.map(&Map.values/1)
