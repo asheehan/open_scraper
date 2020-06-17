@@ -99,11 +99,14 @@ defmodule OpenScraper.Legacy2013 do
       for current_page <- 1..total_pages do
         url = url(stage, division.id, @year, current_page)
 
-        with {:ok, %HTTPoison.Response{status_code: 200, body: body}} <- HTTPoison.get(url, timeout: @default_timeout) do
+        with {:ok, %HTTPoison.Response{status_code: 200, body: body}} <-
+               HTTPoison.get(url, timeout: @default_timeout) do
           fetch_page_data(body)
         else
-          response -> IO.inspect("error on page #{current_page}\n\n#{inspect response}")
-          %{}
+          response ->
+            IO.inspect("error on page #{current_page}\n\n#{inspect(response)}")
+            %{}
+        end
       end
       |> List.flatten()
       |> Enum.map(&Map.values/1)
