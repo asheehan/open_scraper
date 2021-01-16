@@ -9,10 +9,14 @@ defmodule OpenScraper.Legacy do
   @divisions [
     # %{id: 1, name: "men"},
     # %{id: 2, name: "women"},
-    %{id: 7, name: "men55"},
-    %{id: 8, name: "women55"},
-    %{id: 9, name: "men60"},
-    %{id: 10, name: "women60"}
+    # %{id: 7, name: "men55"},
+    # %{id: 8, name: "women55"},
+    # %{id: 9, name: "men60"},
+    # %{id: 10, name: "women60"},
+    %{id: 14, name: "boys14"},
+    %{id: 15, name: "girls14"},
+    %{id: 16, name: "boys16"},
+    %{id: 17, name: "girls16"}
   ]
 
   def run do

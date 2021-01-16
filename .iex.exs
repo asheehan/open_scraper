@@ -11,10 +11,10 @@ start_page =
 # start_page
 # |> OpenScraper.Legacy.find_total_pages()
 
-# OpenScraper.Legacy.run()
+OpenScraper.Legacy.run()
 # OpenScraper.run()
 alias OpenScraper.Legacy2013
 alias OpenScraper.Athlete
 
 # Athlete.run()
-Legacy2013.run()
+# Legacy2013.run()
