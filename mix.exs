@@ -25,7 +25,7 @@ defmodule OpenScraper.MixProject do
       {:httpoison, "~> 1.5"},
       {:jason, "~> 1.1"},
       # {:wallaby, "~> 0.22"},
-      {:meeseeks, "~> 0.11"},
+      {:meeseeks, "~> 0.15"},
       {:csv, "~> 2.3"},
       {:xlsx_reader, "~> 0.1.0"}
     ]
