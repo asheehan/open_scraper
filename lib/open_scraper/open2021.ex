@@ -7,42 +7,42 @@ defmodule OpenScraper.Open2021 do
   @year 2021
   @divisions [
     %{id: 1, scaled: true, name: "men"},
-    %{id: 2, scaled: true, name: "women"},
+    # %{id: 2, scaled: true, name: "women"},
     %{id: 11, scaled: false, name: "team"},
-    %{id: 16, scaled: true, name: "boys16"},
-    %{id: 17, scaled: true, name: "girls16"},
-    %{id: 14, scaled: true, name: "boys14"},
-    %{id: 15, scaled: true, name: "girls14"},
-    %{id: 18, scaled: true, name: "men35"},
-    %{id: 19, scaled: true, name: "women35"},
-    %{id: 12, scaled: true, name: "men40"},
-    %{id: 13, scaled: true, name: "women40"},
-    %{id: 3, scaled: true, name: "men45"},
-    %{id: 4, scaled: true, name: "women45"},
-    %{id: 5, scaled: true, name: "men50"},
-    %{id: 6, scaled: true, name: "women50"},
-    %{id: 7, scaled: true, name: "men55"},
-    %{id: 8, scaled: true, name: "women55"},
-    %{id: 36, scaled: true, name: "men60"},
-    %{id: 37, scaled: true, name: "women60"},
-    %{id: 38, scaled: true, name: "men65"},
-    %{id: 39, scaled: true, name: "women65"},
-    %{id: 20, scaled: false, name: "men_upper_extremity"},
-    %{id: 21, scaled: false, name: "women_upper_extremity"},
-    %{id: 22, scaled: false, name: "men_lower_extremity"},
-    %{id: 23, scaled: false, name: "women_lower_extremity"},
-    %{id: 24, scaled: false, name: "men_neuromuscular"},
-    %{id: 25, scaled: false, name: "women_neuromuscular"},
-    %{id: 26, scaled: false, name: "men_vision"},
-    %{id: 27, scaled: false, name: "women_vision"},
-    %{id: 28, scaled: false, name: "men_short_stature"},
-    %{id: 29, scaled: false, name: "women_short_stature"},
-    %{id: 30, scaled: false, name: "men_seated_w_hip"},
-    %{id: 31, scaled: false, name: "women_seated_w_hip"},
-    %{id: 32, scaled: false, name: "men_seated_wo_hip"},
-    %{id: 33, scaled: false, name: "women_seated_wo_hip"},
-    %{id: 34, scaled: false, name: "men_intellectual"},
-    %{id: 35, scaled: false, name: "women_intellectual"}
+    # %{id: 16, scaled: true, name: "boys16"},
+    # %{id: 17, scaled: true, name: "girls16"},
+    # %{id: 14, scaled: true, name: "boys14"},
+    # %{id: 15, scaled: true, name: "girls14"},
+    # %{id: 18, scaled: true, name: "men35"},
+    # %{id: 19, scaled: true, name: "women35"},
+    # %{id: 12, scaled: true, name: "men40"},
+    # %{id: 13, scaled: true, name: "women40"},
+    # %{id: 3, scaled: true, name: "men45"},
+    # %{id: 4, scaled: true, name: "women45"},
+    # %{id: 5, scaled: true, name: "men50"},
+    # %{id: 6, scaled: true, name: "women50"},
+    # %{id: 7, scaled: true, name: "men55"},
+    # %{id: 8, scaled: true, name: "women55"},
+    # %{id: 36, scaled: true, name: "men60"},
+    # %{id: 37, scaled: true, name: "women60"},
+    # %{id: 38, scaled: true, name: "men65"},
+    # %{id: 39, scaled: true, name: "women65"},
+    # %{id: 20, scaled: false, name: "men_upper_extremity"},
+    # %{id: 21, scaled: false, name: "women_upper_extremity"},
+    # %{id: 22, scaled: false, name: "men_lower_extremity"},
+    # %{id: 23, scaled: false, name: "women_lower_extremity"},
+    # %{id: 24, scaled: false, name: "men_neuromuscular"},
+    # %{id: 25, scaled: false, name: "women_neuromuscular"},
+    # %{id: 26, scaled: false, name: "men_vision"},
+    # %{id: 27, scaled: false, name: "women_vision"},
+    # %{id: 28, scaled: false, name: "men_short_stature"},
+    # %{id: 29, scaled: false, name: "women_short_stature"},
+    # %{id: 30, scaled: false, name: "men_seated_w_hip"},
+    # %{id: 31, scaled: false, name: "women_seated_w_hip"},
+    # %{id: 32, scaled: false, name: "men_seated_wo_hip"},
+    # %{id: 33, scaled: false, name: "women_seated_wo_hip"},
+    # %{id: 34, scaled: false, name: "men_intellectual"},
+    # %{id: 35, scaled: false, name: "women_intellectual"}
   ]
 
   @scaling [
@@ -62,9 +62,10 @@ defmodule OpenScraper.Open2021 do
     file = File.open!("#{division.name}-#{@year}.csv", [:write, :utf8])
 
     total_pages = division.id |> url(@year, 1) |> total_pages()
-    IO.puts("Building #{division.name}... #{total_pages} pages found.")
+    IO.puts("Building non-scaled #{division.name}... #{total_pages} pages found.")
 
-    for page <- 1..total_pages do
+    # for page <- 1..total_pages do
+    for page <- 1..3 do
       HTTPoison.get!(url(division.id, @year, page), timeout: 10_000)
       |> parse_page(file)
     end
@@ -75,7 +76,7 @@ defmodule OpenScraper.Open2021 do
       file = File.open!("#{division.name}-#{scale.name}-#{@year}.csv", [:write, :utf8])
 
       total_pages = division.id |> url(@year, scale.id, 1) |> total_pages()
-      IO.puts("Building #{division.name}... #{total_pages} pages found.")
+      IO.puts("Building scaled #{division.name}... #{total_pages} pages found.")
 
       for page <- 1..total_pages do
         HTTPoison.get!(url(division.id, @year, page), timeout: 10_000)
@@ -84,16 +85,17 @@ defmodule OpenScraper.Open2021 do
     end
   end
 
+  @base "https://c3po.crossfit.com/api/competitions/v2/competitions/open/"
   defp url(division_id, year, scale, page) do
-    "https://c3po.crossfit.com/api/competitions/v2/competitions/open/#{year}/leaderboards?view=0&division=#{
-      division_id
-    }&region=0&scaled=#{scale}&sort=0&page=#{page}"
+    "#{@base}#{year}/leaderboards?view=0&division=#{division_id}&region=0&scaled=#{scale}&sort=0&page=#{
+      page
+    }"
   end
 
   defp url(division_id, year, page) do
-    "https://games.crossfit.com/competitions/api/v1/competitions/open/#{year}/leaderboards?country_champions=0&division=#{
-      division_id
-    }&sort=0&scaled=0&page=#{page}"
+    "#{@base}#{year}/leaderboards?view=0&division=#{division_id}&region=0&scaled=0&sort=0&page=#{
+      page
+    }"
   end
 
   defp total_pages(url) do
