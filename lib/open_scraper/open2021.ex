@@ -48,7 +48,7 @@ defmodule OpenScraper.Open2021 do
   @scaling [
     %{id: 0, name: "rx"},
     %{id: 1, name: "scaled"},
-    %{id: 2, name: "foundatinos"},
+    %{id: 2, name: "foundations"},
     %{id: 3, name: "equipment_free"}
   ]
 
@@ -86,7 +86,7 @@ defmodule OpenScraper.Open2021 do
 
   defp url(division_id, year, scale, page) do
     "https://c3po.crossfit.com/api/competitions/v2/competitions/open/#{year}/leaderboards?view=0&division=#{
-      division
+      division_id
     }&region=0&scaled=#{scale}&sort=0&page=#{page}"
   end
 
