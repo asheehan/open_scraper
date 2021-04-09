@@ -64,8 +64,7 @@ defmodule OpenScraper.Open2021 do
     total_pages = division.id |> url(@year, 1) |> total_pages()
     IO.puts("Building non-scaled #{division.name}... #{total_pages} pages found.")
 
-    # for page <- 1..total_pages do
-    for page <- 1..3 do
+    for page <- 1..total_pages do
       HTTPoison.get!(url(division.id, @year, page), timeout: 10_000)
       |> parse_page(file)
     end
