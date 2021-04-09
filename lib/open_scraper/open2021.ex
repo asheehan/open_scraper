@@ -8,7 +8,7 @@ defmodule OpenScraper.Open2021 do
   @divisions [
     %{id: 1, scaled: true, name: "men"},
     # %{id: 2, scaled: true, name: "women"},
-    %{id: 11, scaled: false, name: "team"},
+    %{id: 11, scaled: false, name: "team"}
     # %{id: 16, scaled: true, name: "boys16"},
     # %{id: 17, scaled: true, name: "girls16"},
     # %{id: 14, scaled: true, name: "boys14"},
@@ -79,7 +79,7 @@ defmodule OpenScraper.Open2021 do
       IO.puts("Building scaled #{division.name}... #{total_pages} pages found.")
 
       for page <- 1..total_pages do
-        HTTPoison.get!(url(division.id, @year, page), timeout: 10_000)
+        HTTPoison.get!(url(division.id, @year, scale.id, page), timeout: 10_000)
         |> parse_page(file)
       end
     end
