@@ -16,6 +16,7 @@ start_page =
 alias OpenScraper.Legacy2013
 alias OpenScraper.Athlete
 alias OpenScraper.Open2021
+alias OpenScraper.Open2011
 
 # Athlete.run()
-Open2021.run()
+Open2011.run()

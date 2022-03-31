@@ -4,7 +4,8 @@ defmodule OpenScraper.Open2021 do
   https://games.crossfit.com/leaderboard/open/2019?country_champions=0&division=1&sort=0&scaled=0&page=1
   """
 
-  @year 2021
+  # @year 2021
+  @year 2012
   @divisions [
     %{id: 1, scaled: true, name: "men"},
     %{id: 2, scaled: true, name: "women"},

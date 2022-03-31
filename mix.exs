@@ -22,10 +22,10 @@ defmodule OpenScraper.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
-      {:httpoison, "~> 1.5"},
+      {:httpoison, "~> 1.8"},
       {:jason, "~> 1.1"},
       # {:wallaby, "~> 0.22"},
-      {:meeseeks, "~> 0.15"},
+      {:meeseeks, "~> 0.16.1"},
       {:csv, "~> 2.3"},
       {:xlsx_reader, "~> 0.1.0"}
     ]
