@@ -19,4 +19,4 @@ alias OpenScraper.Open2021
 alias OpenScraper.Open2011
 
 # Athlete.run()
-Open2011.run()
+Open2021.run()

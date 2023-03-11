@@ -5,7 +5,7 @@ defmodule OpenScraper.Open2021 do
   """
 
   # @year 2021
-  @year 2012
+  @year 2023
   @divisions [
     %{id: 1, scaled: true, name: "men"},
     %{id: 2, scaled: true, name: "women"},
@@ -28,29 +28,29 @@ defmodule OpenScraper.Open2021 do
     %{id: 37, scaled: true, name: "women60"},
     %{id: 38, scaled: true, name: "men65"},
     %{id: 39, scaled: true, name: "women65"},
-    # %{id: 20, scaled: false, name: "men_upper_extremity"},
-    # %{id: 21, scaled: false, name: "women_upper_extremity"},
-    # %{id: 22, scaled: false, name: "men_lower_extremity"},
-    # %{id: 23, scaled: false, name: "women_lower_extremity"},
-    # %{id: 24, scaled: false, name: "men_neuromuscular"},
-    # %{id: 25, scaled: false, name: "women_neuromuscular"},
-    # %{id: 26, scaled: false, name: "men_vision"},
-    # %{id: 27, scaled: false, name: "women_vision"},
-    # %{id: 28, scaled: false, name: "men_short_stature"},
-    # %{id: 29, scaled: false, name: "women_short_stature"},
-    # %{id: 30, scaled: false, name: "men_seated_w_hip"},
-    # %{id: 31, scaled: false, name: "women_seated_w_hip"},
-    # %{id: 32, scaled: false, name: "men_seated_wo_hip"},
-    # %{id: 33, scaled: false, name: "women_seated_wo_hip"},
-    # %{id: 34, scaled: false, name: "men_intellectual"},
-    # %{id: 35, scaled: false, name: "women_intellectual"}
+    %{id: 20, scaled: false, name: "men_upper_extremity"},
+    %{id: 21, scaled: false, name: "women_upper_extremity"},
+    %{id: 22, scaled: false, name: "men_lower_extremity"},
+    %{id: 23, scaled: false, name: "women_lower_extremity"},
+    %{id: 24, scaled: false, name: "men_neuromuscular"},
+    %{id: 25, scaled: false, name: "women_neuromuscular"},
+    %{id: 26, scaled: false, name: "men_vision"},
+    %{id: 27, scaled: false, name: "women_vision"},
+    %{id: 28, scaled: false, name: "men_short_stature"},
+    %{id: 29, scaled: false, name: "women_short_stature"},
+    %{id: 30, scaled: false, name: "men_seated_w_hip"},
+    %{id: 31, scaled: false, name: "women_seated_w_hip"},
+    %{id: 32, scaled: false, name: "men_seated_wo_hip"},
+    %{id: 33, scaled: false, name: "women_seated_wo_hip"},
+    %{id: 34, scaled: false, name: "men_intellectual"},
+    %{id: 35, scaled: false, name: "women_intellectual"}
   ]
 
   @scaling [
-    # %{id: 0, name: "rx"},
+    %{id: 0, name: "rx"},
     %{id: 1, name: "scaled"},
     %{id: 2, name: "foundations"},
-    %{id: 3, name: "equipment_free"}
+    # %{id: 3, name: "equipment_free"}
   ]
 
   def run do
