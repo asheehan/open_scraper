@@ -2,11 +2,35 @@ defmodule OpenScraper.Open2021 do
   @moduledoc """
   Scrap CF Games Open data from
   https://games.crossfit.com/leaderboard/open/2019?country_champions=0&division=1&sort=0&scaled=0&page=1
+
+  post run data cleanup:
+  > find data/2014/ -size 0 -delete
   """
 
   # @year 2021
-  @year 2023
+  @year 2015
+  # older divisions for 2014..2018
   @divisions [
+    %{id: 1, scaled: true, name: "men"},
+    %{id: 2, scaled: true, name: "women"},
+    %{id: 12, scaled: true, name: "men40"},
+    %{id: 13, scaled: true, name: "women40"},
+    %{id: 18, scaled: true, name: "men35"},
+    %{id: 19, scaled: true, name: "women35"},
+    %{id: 12, scaled: true, name: "men40"},
+    %{id: 13, scaled: true, name: "women40"},
+    %{id: 3, scaled: true, name: "men45"},
+    %{id: 4, scaled: true, name: "women45"},
+    %{id: 5, scaled: true, name: "men50"},
+    %{id: 6, scaled: true, name: "women50"},
+    %{id: 7, scaled: true, name: "men55"},
+    %{id: 8, scaled: true, name: "women55"},
+    %{id: 36, scaled: true, name: "men60"},
+    %{id: 37, scaled: true, name: "women60"},
+    %{id: 38, scaled: true, name: "men65"},
+    %{id: 39, scaled: true, name: "women65"},
+  ]
+  @og_divisions [
     %{id: 1, scaled: true, name: "men"},
     %{id: 2, scaled: true, name: "women"},
     # %{id: 11, scaled: false, name: "team"},
@@ -76,7 +100,7 @@ defmodule OpenScraper.Open2021 do
       file = File.open!("#{division.name}-#{scale.name}-#{@year}.csv", [:write, :utf8])
 
       total_pages = division.id |> url(@year, scale.id, 1) |> total_pages()
-      IO.puts("Building scaled #{division.name}... #{total_pages} pages found.")
+      IO.puts("Building #{division.name} #{scale.name}... #{total_pages} pages found.")
 
       for page <- 1..total_pages do
         HTTPoison.get!(url(division.id, @year, scale.id, page), timeout: 10_000)
