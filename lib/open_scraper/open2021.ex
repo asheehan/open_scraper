@@ -7,8 +7,8 @@ defmodule OpenScraper.Open2021 do
   > find data/2014/ -size 0 -delete
   """
 
-  # @year 2021
-  @year 2015
+  @year 2021
+  # @year 2024
   # older divisions for 2014..2018
   @divisions [
     %{id: 1, scaled: true, name: "men"},
