@@ -36,9 +36,7 @@ defmodule OpenScraper do
   end
 
   defp url(division_id, year, page) do
-    "https://games.crossfit.com/competitions/api/v1/competitions/open/#{year}/leaderboards?country_champions=0&division=#{
-      division_id
-    }&sort=0&scaled=0&page=#{page}"
+    "https://games.crossfit.com/competitions/api/v1/competitions/open/#{year}/leaderboards?country_champions=0&division=#{division_id}&sort=0&scaled=0&page=#{page}"
   end
 
   defp total_pages(url) do

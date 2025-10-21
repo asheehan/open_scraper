@@ -116,8 +116,6 @@ defmodule OpenScraper.Legacy2013 do
   end
 
   defp url(stage, division_id, year, page \\ 1) do
-    "https://games.crossfit.com/scores/leaderboard.php?stage=#{stage}&sort=0&page=#{page}&division=#{
-      division_id
-    }&region=0&numberperpage=60&competition=0&frontpage=0&expanded=1&year=#{year}&full=1&showtoggles=0&hidedropdowns=1&showathleteac=1&=&is_mobile=&scaled=0&fittest=0&fitSelect=&regional=5&occupation=0"
+    "https://games.crossfit.com/scores/leaderboard.php?stage=#{stage}&sort=0&page=#{page}&division=#{division_id}&region=0&numberperpage=60&competition=0&frontpage=0&expanded=1&year=#{year}&full=1&showtoggles=0&hidedropdowns=1&showathleteac=1&=&is_mobile=&scaled=0&fittest=0&fitSelect=&regional=5&occupation=0"
   end
 end

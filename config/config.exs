@@ -21,6 +21,8 @@ import Config
 #     config :logger, level: :info
 #
 
+# config :meeseeks_html5ever, MeeseeksHtml5ever, build_from_source: true
+
 # It is also possible to import configuration files, relative to this
 # directory. For example, you can emulate configuration per environment
 # by uncommenting the line below and defining dev.exs, test.exs and such.

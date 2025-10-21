@@ -7,31 +7,35 @@ defmodule OpenScraper.Open2021 do
   > find data/2014/ -size 0 -delete
   """
 
-  @year 2021
-  # @year 2024
+  # @year 2021
+  @year 2025
   # older divisions for 2014..2018
   @divisions [
-    %{id: 1, scaled: true, name: "men"},
-    %{id: 2, scaled: true, name: "women"},
-    %{id: 12, scaled: true, name: "men40"},
-    %{id: 13, scaled: true, name: "women40"},
-    %{id: 18, scaled: true, name: "men35"},
-    %{id: 19, scaled: true, name: "women35"},
-    %{id: 12, scaled: true, name: "men40"},
-    %{id: 13, scaled: true, name: "women40"},
-    %{id: 3, scaled: true, name: "men45"},
-    %{id: 4, scaled: true, name: "women45"},
-    %{id: 5, scaled: true, name: "men50"},
-    %{id: 6, scaled: true, name: "women50"},
-    %{id: 7, scaled: true, name: "men55"},
-    %{id: 8, scaled: true, name: "women55"},
-    %{id: 36, scaled: true, name: "men60"},
-    %{id: 37, scaled: true, name: "women60"},
-    %{id: 38, scaled: true, name: "men65"},
-    %{id: 39, scaled: true, name: "women65"},
+    %{id: 1, scaled: true, name: "men"}
+    # %{id: 2, scaled: true, name: "women"},
+    # %{id: 12, scaled: true, name: "men40"},
+    # %{id: 13, scaled: true, name: "women40"},
+    # %{id: 18, scaled: true, name: "men35"},
+    # %{id: 19, scaled: true, name: "women35"},
+    # %{id: 12, scaled: true, name: "men40"},
+    # %{id: 13, scaled: true, name: "women40"},
+    # %{id: 3, scaled: true, name: "men45"},
+    # %{id: 4, scaled: true, name: "women45"},
+    # %{id: 5, scaled: true, name: "men50"},
+    # %{id: 6, scaled: true, name: "women50"},
+    # %{id: 7, scaled: true, name: "men55"},
+    # %{id: 8, scaled: true, name: "women55"},
+    # %{id: 36, scaled: true, name: "men60"},
+    # %{id: 37, scaled: true, name: "women60"},
+    # %{id: 38, scaled: true, name: "men65"},
+    # %{id: 39, scaled: true, name: "women65"},
+    # %{id: 40, scaled: true, name: "men65"},
+    # %{id: 41, scaled: true, name: "women65"},
+    # %{id: 42, scaled: true, name: "men70"},
+    # %{id: 43, scaled: true, name: "women70"},
   ]
   @og_divisions [
-    %{id: 1, scaled: true, name: "men"},
+    # %{id: 1, scaled: true, name: "men"},
     %{id: 2, scaled: true, name: "women"},
     # %{id: 11, scaled: false, name: "team"},
     %{id: 16, scaled: true, name: "boys16"},
@@ -73,7 +77,7 @@ defmodule OpenScraper.Open2021 do
   @scaling [
     %{id: 0, name: "rx"},
     %{id: 1, name: "scaled"},
-    %{id: 2, name: "foundations"},
+    %{id: 2, name: "foundations"}
     # %{id: 3, name: "equipment_free"}
   ]
 
@@ -111,15 +115,11 @@ defmodule OpenScraper.Open2021 do
 
   @base "https://c3po.crossfit.com/api/competitions/v2/competitions/open/"
   defp url(division_id, year, scale, page) do
-    "#{@base}#{year}/leaderboards?view=0&division=#{division_id}&region=0&scaled=#{scale}&sort=0&page=#{
-      page
-    }"
+    "#{@base}#{year}/leaderboards?view=0&division=#{division_id}&region=0&scaled=#{scale}&sort=0&page=#{page}"
   end
 
   defp url(division_id, year, page) do
-    "#{@base}#{year}/leaderboards?view=0&division=#{division_id}&region=0&scaled=0&sort=0&page=#{
-      page
-    }"
+    "#{@base}#{year}/leaderboards?view=0&division=#{division_id}&region=0&scaled=0&sort=0&page=#{page}"
   end
 
   defp total_pages(url) do
